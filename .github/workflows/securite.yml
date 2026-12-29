@@ -1,0 +1,25 @@
+name: Sécurité
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Audit helpdesk-frontend
+        working-directory: helpdesk-frontend
+        run: npm audit --package-lock-only --audit-level=high
+      - name: Audit helpdesk-backend
+        working-directory: helpdesk-backend
+        run: npm audit --package-lock-only --audit-level=high
